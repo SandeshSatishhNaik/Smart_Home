@@ -31,9 +31,6 @@ function initializeDashboard() {
     
     // Load any saved settings
     loadSettings();
-    
-    // Load saved appliance names
-    loadApplianceNames();
 
     updateDashboardSummary();
     
@@ -105,9 +102,18 @@ function loadSettings() {
     for (let i = 1; i <= 4; i++) {
         const savedName = localStorage.getItem(`relay${i}Name`);
         if (savedName) {
-            const nameElement = document.querySelector(`#relay${i}`).closest('.toggle-card').querySelector('h3');
-            if (nameElement) {
-                nameElement.textContent = savedName;
+            const relayCard = document.getElementById(`relay${i}`)?.closest('.toggle-card');
+            if (relayCard) {
+                const nameElement = relayCard.querySelector('h3');
+                if (nameElement) {
+                    nameElement.textContent = savedName;
+                }
+            }
+
+            // Also update hardware status label
+            const hardwareLabel = document.getElementById(`relay${i}HardwareName`);
+            if (hardwareLabel) {
+                hardwareLabel.textContent = savedName;
             }
         }
     }
@@ -314,46 +320,6 @@ function updateDashboardSummary() {
         if (voiceMetric) {
             voiceMetric.dataset.tone = voiceReady && voiceReplyOn ? 'good' : 'warn';
         }
-    }
-}
-
-// Load appliance names from localStorage
-function loadApplianceNames() {
-    const relay1Name = localStorage.getItem('relay1Name');
-    const relay2Name = localStorage.getItem('relay2Name');
-    const relay3Name = localStorage.getItem('relay3Name');
-    const relay4Name = localStorage.getItem('relay4Name');
-    
-    if (relay1Name) {
-        const relay1Label = document.querySelector('#relay1')?.closest('.toggle-card')?.querySelector('.toggle-name');
-        if (relay1Label) relay1Label.textContent = relay1Name;
-        // Also update hardware status label
-        const relay1HardwareLabel = document.getElementById('relay1HardwareName');
-        if (relay1HardwareLabel) relay1HardwareLabel.textContent = relay1Name;
-    }
-    
-    if (relay2Name) {
-        const relay2Label = document.querySelector('#relay2')?.closest('.toggle-card')?.querySelector('.toggle-name');
-        if (relay2Label) relay2Label.textContent = relay2Name;
-        // Also update hardware status label
-        const relay2HardwareLabel = document.getElementById('relay2HardwareName');
-        if (relay2HardwareLabel) relay2HardwareLabel.textContent = relay2Name;
-    }
-    
-    if (relay3Name) {
-        const relay3Label = document.querySelector('#relay3')?.closest('.toggle-card')?.querySelector('.toggle-name');
-        if (relay3Label) relay3Label.textContent = relay3Name;
-        // Also update hardware status label
-        const relay3HardwareLabel = document.getElementById('relay3HardwareName');
-        if (relay3HardwareLabel) relay3HardwareLabel.textContent = relay3Name;
-    }
-    
-    if (relay4Name) {
-        const relay4Label = document.querySelector('#relay4')?.closest('.toggle-card')?.querySelector('.toggle-name');
-        if (relay4Label) relay4Label.textContent = relay4Name;
-        // Also update hardware status label
-        const relay4HardwareLabel = document.getElementById('relay4HardwareName');
-        if (relay4HardwareLabel) relay4HardwareLabel.textContent = relay4Name;
     }
 }
 
