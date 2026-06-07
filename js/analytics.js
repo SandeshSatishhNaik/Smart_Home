@@ -610,12 +610,13 @@ function exportGasData() {
         return;
     }
     
-    let csvContent = 'Time,Gas Level (ppm)\n';
+    const csvContentArray = ['Time,Gas Level (ppm)'];
     
     for (let i = 0; i < labels.length; i++) {
-        csvContent += `${labels[i]},${data[i]}\n`;
+        csvContentArray.push(`${labels[i]},${data[i]}`);
     }
     
+    const csvContent = csvContentArray.join('\n') + '\n';
     downloadCSV(csvContent, 'gas_sensor_data.csv');
     successAlert('Gas sensor data exported successfully!');
 }
@@ -635,12 +636,13 @@ function exportMotionData() {
         return;
     }
     
-    let csvContent = 'Hour,Motion Events\n';
+    const csvContentArray = ['Hour,Motion Events'];
     
     for (let i = 0; i < labels.length; i++) {
-        csvContent += `${labels[i]},${data[i]}\n`;
+        csvContentArray.push(`${labels[i]},${data[i]}`);
     }
     
+    const csvContent = csvContentArray.join('\n') + '\n';
     downloadCSV(csvContent, 'motion_sensor_data.csv');
     successAlert('Motion sensor data exported successfully!');
 }
@@ -653,11 +655,11 @@ function exportAllData() {
         const gasData = window.gasChart.data.datasets[0].data;
         
         if (gasLabels && gasData && gasLabels.length > 0) {
-            let csvContent = 'Sensor Type,Time/Hour,Value\n';
+            const csvContentArray = ['Sensor Type,Time/Hour,Value'];
             
             // Add gas data
             for (let i = 0; i < gasLabels.length; i++) {
-                csvContent += `Gas Sensor,${gasLabels[i]},${gasData[i]} ppm\n`;
+                csvContentArray.push(`Gas Sensor,${gasLabels[i]},${gasData[i]} ppm`);
             }
             
             // Add motion data
@@ -667,11 +669,12 @@ function exportAllData() {
                 
                 if (motionLabels && motionData && motionLabels.length > 0) {
                     for (let i = 0; i < motionLabels.length; i++) {
-                        csvContent += `Motion Sensor,${motionLabels[i]},${motionData[i]} events\n`;
+                        csvContentArray.push(`Motion Sensor,${motionLabels[i]},${motionData[i]} events`);
                     }
                 }
             }
             
+            const csvContent = csvContentArray.join('\n') + '\n';
             downloadCSV(csvContent, 'all_analytics_data.csv');
             successAlert('All analytics data exported successfully!');
             return;
